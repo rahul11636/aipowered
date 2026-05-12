@@ -1,0 +1,37 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+.mvn/
+
+# Node / NPM
+node_modules/
+dist/
+.vite/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Upload directories
+uploads/
+/tmp/docuai-*
+
+# Logs
+*.log
+logs/
+
+# Docker
+docker-compose.override.yml

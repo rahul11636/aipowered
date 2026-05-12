@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #111111;
+    --bg-card: #161616;
+    --bg-hover: #1e1e1e;
+    --border: #2a2a2a;
+    --border-hover: #3a3a3a;
+    --text-primary: #f5f5f5;
+    --text-secondary: #888888;
+    --text-muted: #555555;
+    --accent: #f97316;
+    --accent-hover: #ea580c;
+    --accent-muted: rgba(249, 115, 22, 0.15);
+    --success: #22c55e;
+    --warning: #eab308;
+    --error: #ef4444;
+  }
+
+  * { @apply border-[var(--border)]; }
+
+  body {
+    @apply font-sans text-sm;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background: rgba(249, 115, 22, 0.3);
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .card {
+    @apply glass rounded-2xl p-5;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 rounded-xl font-medium text-sm transition-all duration-200;
+    background: var(--accent);
+    color: white;
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 rounded-xl font-medium text-sm transition-all duration-200;
+    color: var(--text-secondary);
+    background: transparent;
+  }
+  .btn-ghost:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .input {
+    @apply w-full px-4 py-3 rounded-xl text-sm outline-none transition-all duration-200;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+  .input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-muted);
+  }
+  .input::placeholder { color: var(--text-muted); }
+
+  .skeleton {
+    @apply rounded-lg animate-pulse;
+    background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-hover) 50%, var(--bg-card) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.8s infinite;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #f97316 0%, #fb923c 50%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+  .status-dot.processing { background: var(--warning); @apply animate-pulse; }
+  .status-dot.completed { background: var(--success); }
+  .status-dot.failed { background: var(--error); }
+  .status-dot.pending { background: var(--text-muted); }
+
+  .chat-bubble {
+    @apply rounded-2xl px-4 py-3 max-w-[85%];
+  }
+  .chat-bubble.user {
+    background: var(--accent);
+    color: white;
+    border-bottom-right-radius: 6px;
+  }
+  .chat-bubble.assistant {
+    @apply glass;
+    border-bottom-left-radius: 6px;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium cursor-pointer transition-all duration-150;
+    color: var(--text-secondary);
+  }
+  .sidebar-item:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+  .sidebar-item.active {
+    background: var(--accent-muted);
+    color: var(--accent);
+  }
+
+  .badge {
+    @apply px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-orange {
+    background: var(--accent-muted);
+    color: var(--accent);
+  }
+  .badge-green {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--success);
+  }
+  .badge-red {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--error);
+  }
+  .badge-yellow {
+    background: rgba(234, 179, 8, 0.15);
+    color: var(--warning);
+  }
+}
+
+/* Custom prose styles for markdown */
+.prose-dark { @apply prose prose-invert prose-sm max-w-none; }
+.prose-dark code { @apply bg-surface-100 rounded px-1.5 py-0.5 text-xs; }
+.prose-dark pre { @apply bg-surface-50 rounded-xl border; }
+.prose-dark h1, .prose-dark h2, .prose-dark h3 { @apply text-[var(--text-primary)]; }
+.prose-dark p { @apply text-[var(--text-secondary)] leading-relaxed; }
+.prose-dark a { @apply text-[var(--accent)]; }
+.prose-dark blockquote { @apply border-l-[var(--accent)]; }
+
+/* Upload dropzone */
+.dropzone {
+  @apply rounded-2xl border-2 border-dashed p-12 text-center cursor-pointer transition-all duration-200;
+  border-color: var(--border);
+}
+.dropzone.active {
+  border-color: var(--accent);
+  background: var(--accent-muted);
+}
+.dropzone:hover { border-color: var(--border-hover); }
+
+/* Typing indicator */
+.typing-dot {
+  @apply w-2 h-2 rounded-full;
+  background: var(--accent);
+  animation: typingBounce 1s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typingBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* Progress bar */
+.progress-bar {
+  @apply rounded-full overflow-hidden;
+  background: var(--bg-hover);
+}
+.progress-fill {
+  @apply h-full rounded-full transition-all duration-500;
+  background: linear-gradient(90deg, var(--accent), #fbbf24);
+}
+
+/* Grid noise overlay */
+.noise-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.04;
+}

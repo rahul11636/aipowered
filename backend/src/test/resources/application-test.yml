@@ -1,0 +1,26 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/docuai_test
+  redis:
+    host: localhost
+    port: 6379
+
+jwt:
+  secret: docuai-test-secret-key-minimum-256-bits-long-for-hs256-algorithm-security
+  expiration: 3600000
+  refresh-expiration: 86400000
+
+ai:
+  gemini:
+    api-key: test-key
+    model: gemini-1.5-flash
+
+storage:
+  local:
+    path: /tmp/docuai-test-uploads
+
+logging:
+  level:
+    com.docuai: WARN
+    org.springframework.security: WARN

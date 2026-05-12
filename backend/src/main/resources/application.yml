@@ -1,0 +1,123 @@
+server:
+  port: 8080
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 500MB
+      max-request-size: 500MB
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: docuai-backend
+
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/docuai}
+      database: ${MONGODB_DATABASE:docuai}
+
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2000ms
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 500MB
+      max-request-size: 500MB
+
+  security:
+    user:
+      name: admin
+      password: admin
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:docuai-super-secret-key-minimum-256-bits-long-for-hs256-algorithm-security}
+  expiration: ${JWT_EXPIRATION:86400000}
+  refresh-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
+
+# AI Configuration
+ai:
+  gemini:
+    api-key: ${GEMINI_API_KEY:your-gemini-api-key}
+    base-url: https://generativelanguage.googleapis.com/v1beta
+    model: gemini-1.5-flash
+    max-tokens: 8192
+    temperature: 0.7
+
+  openai:
+    api-key: ${OPENAI_API_KEY:}
+    base-url: https://api.openai.com/v1
+    whisper-model: whisper-1
+
+# File Storage
+storage:
+  type: ${STORAGE_TYPE:local}
+  local:
+    path: ${STORAGE_LOCAL_PATH:./uploads}
+  s3:
+    bucket: ${AWS_S3_BUCKET:docuai-files}
+    region: ${AWS_REGION:us-east-1}
+    access-key: ${AWS_ACCESS_KEY:}
+    secret-key: ${AWS_SECRET_KEY:}
+
+# CORS
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  allowed-methods: GET,POST,PUT,DELETE,OPTIONS,PATCH
+  allowed-headers: "*"
+  max-age: 3600
+
+# Rate Limiting
+rate-limit:
+  enabled: true
+  requests-per-minute: 60
+  upload-requests-per-hour: 20
+
+# Logging
+logging:
+  level:
+    com.docuai: DEBUG
+    org.springframework.security: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# SpringDoc
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+# App Config
+app:
+  version: 1.0.0
+  max-chunk-size: 1000
+  chunk-overlap: 200
+  embedding-dimensions: 768
+  vector-similarity-threshold: 0.75
+  max-context-chunks: 5
