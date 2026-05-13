@@ -1,4 +1,5 @@
 // MongoDB initialization script
+// Switch to docuai database
 db = db.getSiblingDB('docuai');
 
 // Create collections with validators

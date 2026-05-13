@@ -8,12 +8,15 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 })
 
-// Request interceptor - attach token
+// Request interceptor - attach token from store
 api.interceptors.request.use(
   (config) => {
     const token = useAuthStore.getState().token
     if (token) {
       config.headers.Authorization = `Bearer ${token}`
+    } else {
+      // Remove auth header if no token
+      delete config.headers.Authorization
     }
     return config
   },
@@ -26,13 +29,14 @@ api.interceptors.response.use(
   async (error: AxiosError<{ message: string; errorCode: string }>) => {
     const originalRequest = error.config as typeof error.config & { _retry?: boolean }
 
+    // Handle 401 Unauthorized - try to refresh token
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true
       const refreshToken = useAuthStore.getState().refreshToken
 
       if (refreshToken) {
         try {
-          const { data } = await axios.post('/api/v1/auth/refresh', { refreshToken })
+          const { data } = await axios.post('http://localhost:8080/api/v1/auth/refresh', { refreshToken })
           useAuthStore.getState().setTokens(data.data.accessToken, data.data.refreshToken)
           originalRequest.headers!.Authorization = `Bearer ${data.data.accessToken}`
           return api(originalRequest)
@@ -46,8 +50,14 @@ api.interceptors.response.use(
       }
     }
 
+    // Handle 403 Forbidden - invalid or expired token
+    if (error.response?.status === 403) {
+      useAuthStore.getState().logout()
+      window.location.href = '/auth'
+    }
+
     const message = error.response?.data?.message || error.message || 'Something went wrong'
-    if (error.response?.status !== 401) {
+    if (error.response?.status !== 401 && error.response?.status !== 403) {
       toast.error(message)
     }
 
@@ -109,7 +119,7 @@ export const createChatStream = (
   onError: (err: Error) => void
 ) => {
   const token = useAuthStore.getState().token
-  const url = '/api/v1/chat/stream'
+  const url = 'http://localhost:8080/api/v1/chat/stream'
 
   fetch(url, {
     method: 'POST',
